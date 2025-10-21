@@ -1,0 +1,22 @@
+<template>
+    <lightning-card>
+        <h1>Movie Detail</h1>
+        <template if:true = {movieDetailsNotNull}>    
+            <div class="tile" >
+                <div class="innerTile">
+                    <img src={movieDetails.Poster} style ="align-items:center"/>
+                    <div class="lower-third">
+                        <h1 style ="text-align:center"> {movieDetails.Title}</h1>
+                    </div>
+                    <div class="lower-third">
+                        <h1 style ="text-align:center"> {movieDetails.Year}</h1>
+                    </div>
+                    <div class="lower-third">
+                        <h1 style ="text-align:center"> {movieDetails.Type}</h1>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+
+</template>

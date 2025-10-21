@@ -1,0 +1,12 @@
+<template>
+  <lightning-card title = "child component">
+    
+    <lightning-input type="text" value={textEnteredInChild} label="Enter text to display on Parent Component" onchange={inputTextHandler}>
+
+    </lightning-input>
+    <lightning-card title = "Message from Parent component">
+      <p>Hello, {textfromparent}</p>
+    </lightning-card>
+  </lightning-card>
+    
+</template>

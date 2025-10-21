@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Client Side Pagination">
+      <template for:each={accountsToShow} for:item="individualAccount">
+        <h1 key={individualAccount.id}>{individualAccount.Name}</h1>  
+      </template>
+      <template if:true={notLastPage}>
+      <lightning-button label="Next" onclick={nextClickHandler}></lightning-button>
+      </template>
+      <lightning-button label="Previous" onclick={previousClickHandler}></lightning-button>
+    </lightning-card>
+</template>

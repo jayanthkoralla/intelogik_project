@@ -1,0 +1,44 @@
+<apex:page controller="calculator">
+        <apex:pageBlock title="Number Input Form">
+            <apex:pageBlockSection >
+                <apex:form >
+                    
+                <apex:pageBlockSectionItem >
+                <apex:outputLabel for="number1" value="Enter a number:" />
+                <apex:inputText id="number1" value="{!a}" />
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                <apex:outputLabel for="number2" value="Enter another number:" />
+                <apex:inputText id="number2" value="{!b}" />
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                        <apex:commandButton value="makeAddition" title="makeAddition" action="{!makeAddition}"/>
+    
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                        <apex:commandButton value="makeSubtraction" title="makeSubtraction" action="{!makeSubtraction}"/>
+    
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                        <apex:commandButton value="makeMultiplication" title="makeMultiplication" action="{!makeMultiplication}"/>
+    
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                        <apex:commandButton value="makeDivision" title="makeDivision" action="{!makeDivision}"/>
+    
+                    </apex:pageBlockSectionItem>
+                       <br />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="{!result}" />
+    
+                    </apex:pageBlockSectionItem>
+                     
+                </apex:form>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:page>

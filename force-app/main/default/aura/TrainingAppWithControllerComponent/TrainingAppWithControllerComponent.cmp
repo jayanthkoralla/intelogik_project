@@ -1,0 +1,8 @@
+<aura:component 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" >
+	<ui:inputText aura:id="textInput" placeholder="Enter Text" />
+    <ui:button aura:id="SubmitButton" label="Submit" press= "{!c.getDetails}" />
+	<ui:outputText aura:id="textOutput" value ="" />
+	
+</aura:component>

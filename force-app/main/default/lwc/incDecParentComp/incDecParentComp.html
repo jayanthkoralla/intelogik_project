@@ -1,0 +1,6 @@
+<template>
+    <lightning-card title="Parent Component">
+      <h1>{digitFromChildComponent}</h1>
+      <c-inc-dec-child-comp onincrement = {incrementEventHandler} ondecrement = {decrementEventHandler}></c-inc-dec-child-comp>
+    </lightning-card>
+</template>

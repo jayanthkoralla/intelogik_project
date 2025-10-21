@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Check_User_Record_Exists</name>
+        <label>Check User Record Exists</label>
+        <locationX>446</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>User_records_Exists_with_no_Reason</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Related_Record_from_User_Access_Request.Reason_for_Access__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_User_Related_Record_from_User_Access_Request.User__r.Id</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>CaseSafeId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Response_Form</targetReference>
+            </connector>
+            <label>User records Exists with no Reason</label>
+        </rules>
+        <rules>
+            <name>User_Records_Exists_with_Reason</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Related_Record_from_User_Access_Request.Reason_for_Access__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_User_Related_Record_from_User_Access_Request.User__r.Id</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>CaseSafeId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Already_Submitted</targetReference>
+            </connector>
+            <label>User Records Exists with Reason</label>
+        </rules>
+        <rules>
+            <name>User_Records_Does_Not_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Related_Record_from_User_Access_Request.User__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Reactivation_Not_Required_Screen</targetReference>
+            </connector>
+            <label>User Records Does Not Exists</label>
+        </rules>
+    </decisions>
+    <description>Added case safe id instead of giving id</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CaseSafeId</name>
+        <dataType>String</dataType>
+        <expression>CASESAFEID({!$User.Id})</expression>
+    </formulas>
+    <interviewLabel>Request Form Screen {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Request Form Screen</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_User_Related_Record_from_User_Access_Request</name>
+        <label>Get User Related Record from User Access Request</label>
+        <locationX>446</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_User_Record_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>User__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User_Access_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_User_Access_Request_Response</name>
+        <label>Update User Access Request Response</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Thank_You_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>User__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_User_Related_Record_from_User_Access_Request.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Reason_for_Access__c</field>
+            <value>
+                <elementReference>Reason_For_Extension_of_License</elementReference>
+            </value>
+        </inputAssignments>
+        <object>User_Access_Request__c</object>
+    </recordUpdates>
+    <screens>
+        <name>Already_Submitted</name>
+        <label>Already Submitted</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Already_Submitted_Message</name>
+            <fieldText>&lt;p&gt;You Have Already Submitted the Response...&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Reactivation_Not_Required_Screen</name>
+        <label>Reactivation Not Required Screen</label>
+        <locationX>578</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Reactivation_Not_Required</name>
+            <fieldText>&lt;p&gt;Your License Reactivation is not required yet...&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Response_Form</name>
+        <label>Response Form</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Update_User_Access_Request_Response</targetReference>
+        </connector>
+        <fields>
+            <name>Reason_For_Extension_of_License</name>
+            <dataType>String</dataType>
+            <fieldText>Reason For Extension of License</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit Reason</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Thank_You_Screen</name>
+        <label>Thank You Screen</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Thank_You_Message</name>
+            <fieldText>&lt;p&gt;Thank you for submitting the response...&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_User_Related_Record_from_User_Access_Request</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

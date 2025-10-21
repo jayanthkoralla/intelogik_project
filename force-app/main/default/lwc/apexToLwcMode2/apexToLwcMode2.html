@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title = "Apex to Lwc Data using @wire - Method">
+        <template for:each={data} for:item="ind">
+          <p key={ind}> {ind.Name}</p>
+
+        </template>
+
+    </lightning-card>
+</template>

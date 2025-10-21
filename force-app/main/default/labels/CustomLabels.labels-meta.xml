@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Heading</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading</shortDescription>
+        <value>Welcome to Learning of Cutom Labels !</value>
+    </labels>
+    <labels>
+        <fullName>homePage</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>homePage</shortDescription>
+        <value>This Data you are viewing is from Custom Labels :)</value>
+    </labels>
+</CustomLabels>

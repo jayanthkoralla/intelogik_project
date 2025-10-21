@@ -1,0 +1,17 @@
+<template>
+    
+  <lightning-card title="Get Accounts on Button Click">
+      <lightning-button label="Click here to Get the Account Details" onclick={getRecordHandler}>
+
+      </lightning-button>
+      <template for:each={resAccounts} for:item="indAccount">
+        <p key={indAccount}> {indAccount.Name} --- --- {indAccount.Phone}</p>
+
+
+      </template>
+      <template if:true={error}>
+        <p>Error: {error}</p>
+    </template>
+  </lightning-card>
+
+</template>

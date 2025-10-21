@@ -1,0 +1,5 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<h1>Child Component</h1>
+    <aura:registerEvent name="sendEvent" type="c:TrainingComponentEvent" />
+    <lightning:button label="Submit" onclick="{!c.sendMessage}"/>
+</aura:component>

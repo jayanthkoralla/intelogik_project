@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Record approval Email for owner</name>
+    <style>none</style>
+    <subject>Congrats!!!</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tax_Payer_Name__c</fullName>
+    <label>Tax Payer Name</label>
+    <referenceTo>Tax_Payer_Details__c</referenceTo>
+    <relationshipLabel>Taxes Paid per month</relationshipLabel>
+    <relationshipName>Taxes_Paid_per_month</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

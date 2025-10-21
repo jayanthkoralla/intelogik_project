@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email_to_User</name>
+        <label>Send Email to User</label>
+        <locationX>264</locationX>
+        <locationY>684</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Removing_User_And_Manager_Emails_From_Collection</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddressesArray</name>
+            <value>
+                <elementReference>RecipientEmails</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Reminder: Log in to Your Salesforce Account</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Assign_User_And_Manager_Emails_to_Collection</name>
+        <label>Assign User And Manager Emails to Collection</label>
+        <locationX>264</locationX>
+        <locationY>576</locationY>
+        <assignmentItems>
+            <assignToReference>RecipientEmails</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Looping_User_Records.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RecipientEmails</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Looping_User_Records.Manager.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Email_to_User</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Removing_User_And_Manager_Emails_From_Collection</name>
+        <label>Removing User And Manager Emails From Collection</label>
+        <locationX>264</locationX>
+        <locationY>792</locationY>
+        <assignmentItems>
+            <assignToReference>RecipientEmails</assignToReference>
+            <operator>RemoveAll</operator>
+            <value>
+                <elementReference>Looping_User_Records.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RecipientEmails</assignToReference>
+            <operator>RemoveAll</operator>
+            <value>
+                <elementReference>Looping_User_Records.Manager.Email</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Creating_User_Access_Request_Record</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Checking_the_difference_between_the_Last_Login_Date_and_Today_Date</name>
+        <label>Checking the difference between the Last Login Date and Today Date</label>
+        <locationX>396</locationX>
+        <locationY>468</locationY>
+        <defaultConnector>
+            <targetReference>Looping_User_Records</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Get_Users_matching_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LastLoginDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>CheckNumberOfDaysFromLastLoginDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_User_And_Manager_Emails_to_Collection</targetReference>
+            </connector>
+            <label>Get Users matching Condition</label>
+        </rules>
+    </decisions>
+    <description>Working Fine for now ,fetching users and sending mails</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CheckNumberOfDaysFromLastLoginDate</name>
+        <dataType>Date</dataType>
+        <expression>Today()-44</expression>
+    </formulas>
+    <formulas>
+        <name>LastLoginDate</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!Looping_User_Records.LastLoginDate})</expression>
+    </formulas>
+    <interviewLabel>Send Deactivation Email To User {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Send Deactivation Email To User</label>
+    <loops>
+        <name>Looping_User_Records</name>
+        <label>Looping User Records</label>
+        <locationX>176</locationX>
+        <locationY>360</locationY>
+        <collectionReference>Get_User_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Checking_the_difference_between_the_Last_Login_Date_and_Today_Date</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Creating_User_Access_Request_Record</name>
+        <label>Creating User Access Request Record</label>
+        <locationX>264</locationX>
+        <locationY>900</locationY>
+        <connector>
+            <targetReference>Looping_User_Records</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Manager__c</field>
+            <value>
+                <elementReference>Looping_User_Records.ManagerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Response_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>User__c</field>
+            <value>
+                <elementReference>Looping_User_Records.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>User_Access_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_User_Records</name>
+        <label>Get User Records</label>
+        <locationX>176</locationX>
+        <locationY>252</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Looping_User_Records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>User</object>
+        <sortField>LastLoginDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_User_Records</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Once</frequency>
+            <startDate>2025-02-13</startDate>
+            <startTime>20:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Email_Body</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hello {!Looping_User_Records.Name},  
+
+ 
+
+We noticed that you haven&apos;t logged in since {!Looping_User_Records.LastLoginDate}.  
+
+Please log in to ensure continued access.  
+
+
+
+If you have any questions, please contact your manager,  {!Looping_User_Records.Manager.FirstName} {!Looping_User_Records.Manager.LastName}.
+
+Best Regards,  
+
+Your Salesforce Team</text>
+    </textTemplates>
+    <variables>
+        <name>RecipientEmails</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

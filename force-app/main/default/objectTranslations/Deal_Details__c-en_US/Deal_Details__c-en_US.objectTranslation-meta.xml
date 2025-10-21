@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Deal Detail</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Deal Details</value>
+    </caseValues>
+    <layouts>
+        <layout>LCD page</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>LED Page</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Plasma Page</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <label><!-- LCD RT --></label>
+        <name>LCD_RT</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- LED RT --></label>
+        <name>LED_RT</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Plasma RT --></label>
+        <name>Plasma_RT</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Price Cannot be more than 10 --></errorMessage>
+        <name>PriceMoreThanTen</name>
+    </validationRules>
+</CustomObjectTranslation>

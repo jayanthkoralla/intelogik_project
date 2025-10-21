@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Car Name --></label>
+    <name>Car_Name__c</name>
+    <picklistValues>
+        <masterLabel>Dzire</masterLabel>
+        <translation><!-- Dzire --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ertiga</masterLabel>
+        <translation><!-- Ertiga --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

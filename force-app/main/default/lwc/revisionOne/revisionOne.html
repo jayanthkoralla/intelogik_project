@@ -1,0 +1,49 @@
+<template>
+  <lightning-card title="Account Industry Picklist">
+    <template if:true={industryOptions}>
+      <lightning-combobox
+        name="industry"
+        label="Industry"
+        value={selectedIndustry}
+        options={industryOptions}
+        onchange={handleChange}>
+      </lightning-combobox>
+
+      <p class="slds-m-top_medium">Selected Industry: {selectedIndustry}</p>
+    </template>
+
+    <template if:false={industryOptions}>
+      <p class="slds-p-around_medium">Loading industries...</p>
+    </template>
+  </lightning-card>
+  
+  <lightning-card title="Loop Demo" >
+    <template for:each={listOfCars} for:item="carName" >      
+      
+      <p key={carName.id}>{carName.brandName}</p>
+      <template for:each={carName.Models} for:item="carModel" >      
+      
+        <p key={index}>{carModel}</p>
+      </template>
+    </template>
+  </lightning-card>
+
+
+    <lightning-card title={mainCardTitle} >
+      
+      <lightning-input type="text" label="Enter some Text to send to display on child component" value={parentInputText} onchange={handleParentInput}>  </lightning-input>
+
+      <c-revision-two textfromparent={parentInputText} onsenddatafromchild={childEventHandler}></c-revision-two>
+
+      <lightning-card title ="Message from child">
+        <h1>{messageFromChild}</h1>
+  
+      </lightning-card>
+    </lightning-card>
+    <lightning-card title="Button click text change" >
+      <lightning-button label="click to change the below text" onclick={textChangeHandler}></lightning-button>
+      <p>Dynamic text : {textToShowOnButtonClick}</p>
+    </lightning-card>
+
+    
+</template>

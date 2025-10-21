@@ -1,0 +1,6 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<h1>Component One</h1>
+    <aura:handler event="c:TrainingApplicationEvent" action="{!c.getData}"></aura:handler>
+    <aura:attribute name="receivedMessage" type="String"></aura:attribute>
+    <h1> Received Data : {!v.receivedMessage}</h1>
+</aura:component>

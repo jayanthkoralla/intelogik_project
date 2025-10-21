@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title = "Search Data">
+      <lightning-combobox        
+        label="Select Object Name"                
+        options={objectNames}
+        onchange={handleTableName}>
+      </lightning-combobox>
+      <lightning-combobox        
+        label="Select Object Name"                
+        options={fieldNames}
+        onchange={handleFieldName}>
+      </lightning-combobox>
+      <lightning-combobox        
+        label="Select Operator"                
+        options={operators}
+        onchange={handleOperator}>
+      </lightning-combobox>
+
+      {tableName}
+      {operatorSelected}
+      {allTableNames}
+    </lightning-card>
+
+</template>

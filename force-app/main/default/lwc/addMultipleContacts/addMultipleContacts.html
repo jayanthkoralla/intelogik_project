@@ -1,0 +1,26 @@
+<template>
+    <lightning-card>
+        {recordId}
+        <template for:each={contactsToAdd} for:item="individualContact">
+        <lightning-input name = "contactName" 
+                        key={individualContact.id}
+                        data-id={individualContact.id}
+                        label = {individualContact.label}
+                        value = {individualContact.value}
+                        onchange={contactInputHandler}
+                        >
+        </lightning-input>
+        <lightning-input 
+                label="Email" 
+                key={individualContact.id}
+                value={individualContact.email} 
+                data-id={individualContact.id}
+                onchange={emailInputHandler}></lightning-input>
+        </template>
+        <lightning-button label="Add Another" onclick={addAnotherContactHandler}>
+        </lightning-button>
+        <lightning-button label="Save the Contacts" onclick={saveContactHandler}>
+        </lightning-button>
+    </lightning-card>
+
+</template>

@@ -1,0 +1,17 @@
+<template>
+  <lightning-card>
+    <template if:true={startTimer}>
+      <lightning-button label="click to Start" onclick={startHandler}></lightning-button>
+    </template>
+    <template if:true={continueTimer}>
+      <lightning-button label="click to Continue" onclick={startHandler}></lightning-button>
+    </template>
+    <template if:true={stopTimer}>
+      <lightning-button label="click to Stop" onclick={stopHandler}></lightning-button>
+    </template>
+    
+    <lightning-button label="click to Reset" onclick={resetHandler}></lightning-button>
+      {seconds}
+  </lightning-card>
+    
+</template>

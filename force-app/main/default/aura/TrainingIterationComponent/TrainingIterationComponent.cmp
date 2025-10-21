@@ -1,0 +1,19 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" 
+                access="global" 
+                controller ="TrainingIteration">
+    <aura:handler name="init" value="{!this}" action="{!c.onLoad}" />
+    
+    <aura:attribute name="testDisplay" type="string" ></aura:attribute>
+    
+    {!v.testDisplay}
+    <br/><br/><br/>
+    <aura:attribute name="mapFromApex" type="map" ></aura:attribute>
+    {!v.mapFromApex}
+    
+    <aura:iteration items="{!v.mapFromApex}" var="entry">
+        <p>Key: {!entry.key}</p>
+                 <aura:iteration items="{!entry.value}" var="item">
+                    <li>{!item}</li>
+                </aura:iteration>
+        </aura:iteration>
+</aura:component>

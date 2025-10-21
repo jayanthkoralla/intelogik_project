@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Custom Date Picker">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <input 
+                    type="date" 
+                    class="custom-date-input"
+                    value={selectedDate}
+                    onchange={handleDateChange}
+                />
+            </div>
+            <div class="slds-col">
+                <lightning-button-icon 
+                    icon-name="utility:date_input" 
+                    variant="brand" 
+                    alternative-text="Open Calendar"
+                    title="Open Calendar"
+                    onclick={openDatePicker}
+                ></lightning-button-icon>
+            </div>
+        </div>
+    </lightning-card>
+</template>

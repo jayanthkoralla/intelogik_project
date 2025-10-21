@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Tenant</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Tenants</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Contact Number is Mandatory --></errorMessage>
+        <name>Blank_Contact_Number_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Room is Full. Please assign the tenant to another room. --></errorMessage>
+        <name>Room_Full_Error</name>
+    </validationRules>
+</CustomObjectTranslation>

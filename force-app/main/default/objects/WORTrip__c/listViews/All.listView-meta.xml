@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Trip_Start_Date__c</columns>
+    <columns>Trip_End_Date__c</columns>
+    <columns>Car_Name__c</columns>
+    <columns>Opening_Reading__c</columns>
+    <columns>Closing_Reading__c</columns>
+    <columns>Kilometers_Driven__c</columns>
+    <columns>Fast_Tag_Opening_Balance__c</columns>
+    <columns>Fast_Tag_closing_Balance__c</columns>
+    <columns>Total_Fast_Tag_Balance_Used__c</columns>
+    <columns>Trip_From__c</columns>
+    <columns>Trip_To__c</columns>
+    <columns>Trip_To_Whom__c</columns>
+    <columns>Total_Trip_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,13 @@
+<aura:component 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" >
+	
+    <!-- Successfully created the component!!! -->
+    
+    <aura:attribute name="EmployeeFirstName" type="string" default="Jayanth"
+                    description="First Name Of Employee"/>
+    <aura:attribute name="EmployeeLastName" type="string" default="Koralla"
+                    description="Last Name Of Employee"/>
+    
+    The name of employee we just stored is = {! v. EmployeeFirstName}&nbsp;{! v.EmployeeLastName}
+</aura:component>

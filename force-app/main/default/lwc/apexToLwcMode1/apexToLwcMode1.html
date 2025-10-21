@@ -1,0 +1,8 @@
+<template>
+  <lightning-card title="Accounts Received From Apex Class using @wire -- Property">
+    <template for:each={accounts.data} for:item="indAcc">
+      <p key={indAcc.id}> {indAcc.Name}  --- {indAcc.BillingAddress} --- {indAcc.Phone} --- {indAcc.Website}</p>
+
+    </template>
+  </lightning-card>
+</template>

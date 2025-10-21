@@ -1,0 +1,7 @@
+<template>
+  <lightning-card title="Grand Parent Component">
+    Hello, {userId} - {userName}
+    <c-parent-grand onsenddata={dataFromGrandChildHandler}></c-parent-grand>
+    <h1>Data from Grand Child{dataReceived}</h1>
+  </lightning-card>
+</template>

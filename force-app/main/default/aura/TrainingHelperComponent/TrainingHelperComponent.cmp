@@ -1,0 +1,18 @@
+<aura:component 
+                controller = "CreateHdfcClientAura"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" >
+    <aura:attribute name="client" type="HDFC_Customer_Detail__c" 
+                    
+                     default="{ 'sobjectType': 'HDFC_Customer_Detail__c', 'First_Name__c': '',
+                              'Last_Name__c':'','Email__c':''}"/>
+    
+    <lightning:input type="text" label="First Name:" value="{!v.client.First_Name__c}"/>
+    <lightning:input type="text" label="Last Name:" value="{!v.client.Last_Name__c}"/>
+    <lightning:input type="text" label="Email" value="{!v.client.Email__c}"/>
+    
+    <lightning:button label="Create Client" onclick="{!c.create}"/>
+    
+    
+	
+</aura:component>

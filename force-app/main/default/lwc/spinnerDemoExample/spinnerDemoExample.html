@@ -1,0 +1,23 @@
+<template>
+  <lightning-card title="Spinner Demo Example" icon-name="custom:custom63">
+      <div class="slds-m-around_medium">
+          <lightning-button 
+              label="Fetch Data" 
+              onclick={handleFetch}>
+          </lightning-button>
+
+          <!-- Spinner shows when isLoading = true -->
+          <template if:true={isLoading}>
+              <lightning-spinner 
+                  alternative-text="Loading..." 
+                  size="medium">
+              </lightning-spinner>
+          </template>
+
+          <!-- Display result -->
+          <template if:true={result}>
+              <p class="slds-m-top_medium">Result: {result}</p>
+          </template>
+      </div>
+  </lightning-card>
+</template>

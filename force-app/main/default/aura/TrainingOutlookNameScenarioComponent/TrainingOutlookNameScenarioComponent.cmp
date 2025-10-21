@@ -1,0 +1,24 @@
+<aura:component 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" >
+    <aura:attribute name="EligibleOrNot" type = "boolean" default ="false"/>
+    <aura:attribute name="showMessage" type="Boolean" default="false" />
+    
+    <ui:inputText label="First Name:" aura:id="FirstName" placeholder="FN"/>
+    <ui:inputText label="Last Name:" aura:id="LastName" placeholder="LN"/>
+    <ui:inputNumber label="Age:" aura:id="Age" placeholder="Age"/>
+    <ui:button label="Check Eligibility" aura:id="SubmitButton" press="{!c.GetOutlookName}"/>
+    
+    <aura:if isTrue="{!v.showMessage}">
+        <aura:if isTrue="{!v.EligibleOrNot}">
+            <ui:outputText value="You are Eligible to Vote" />
+            <aura:set attribute="else">
+                <ui:outputText value="You are Not Eligible to Vote" />
+            </aura:set>
+        </aura:if>
+    </aura:if>
+
+    Outlook Name is : <ui:outputText  aura:id="outlookName" value=""/>
+    
+	
+</aura:component>

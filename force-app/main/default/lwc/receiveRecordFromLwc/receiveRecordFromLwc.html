@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Sending Data to Apex and showing message from Reponse ">
+      Account Name : <lightning-input name={accName} type="String"></lightning-input>
+        <br>
+      Phone : <lightning-input name={accPhone} type="number"></lightning-input>
+        <lightning-button onclick={sendDataHandler} label="Send Data To Backend"></lightning-button>
+      
+        <template if:true={isResponseShown}>
+          <p>Response: {messageReceived}</p>
+        </template>
+        <template if:true={isClicked}>
+          <template if:false={isResponseShown}>
+            <p>Processing... Please wait.</p>
+          </template>
+        </template>
+
+{messageReceived}
+    </lightning-card>
+
+</template>

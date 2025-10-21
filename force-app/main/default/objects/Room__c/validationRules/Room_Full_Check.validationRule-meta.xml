@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Room_Full_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>Vacancies__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>Room is Full. Please assign to some other room</errorMessage>
+</ValidationRule>

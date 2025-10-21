@@ -1,0 +1,10 @@
+<template>
+  <lightning-card>
+    <!-- <lightning-input value={name} label="Enter Name : " onchange={handleName}></lightning-input> -->
+    <lightning-button label="Test Event" onclick={testDispatch}></lightning-button>
+    <template if:true={namePresent}>
+
+    <p>Entered Name : {name}</p>
+    </template>
+  </lightning-card>
+</template>

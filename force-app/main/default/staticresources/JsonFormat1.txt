@@ -1,0 +1,11 @@
+{
+    "status": "Success",
+    "data": [
+        {
+            "id": "1",
+            "emp_name": "Jayanth",
+            "emp_sal": "20k",
+            "emp_age": "25"
+        }
+    ]
+}

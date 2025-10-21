@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Iteration Demonstration">
+      <lightning-button label = "Click to get list" onclick={getDataHandler}>
+
+      </lightning-button>
+      <template for:each={arrayData} for:item="indItem">        
+        <li key={indItem.name}>
+          <p>Name : {indItem.name} | Age : {indItem.age} | City : {indItem.city}</p>
+        </li>
+      </template>
+    </lightning-card>
+
+</template>

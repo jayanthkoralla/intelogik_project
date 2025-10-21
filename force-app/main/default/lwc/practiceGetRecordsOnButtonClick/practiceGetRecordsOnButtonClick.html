@@ -1,0 +1,10 @@
+<template>
+    
+    <lightning-card title="Account records From LWC On Button CLick Practice">
+        <lightning-button label="Click to Fetch Records" onclick={fetchRecordsHandler}></lightning-button>        
+            <template for:each={accounts} for:item="indAcc">
+                <p key={indAcc.id}> {indAcc.Name}  --- {indAcc.BillingAddress} --- {indAcc.Phone} --- {indAcc.Website}</p>
+            </template>
+    </lightning-card>
+    <p></p>
+</template>

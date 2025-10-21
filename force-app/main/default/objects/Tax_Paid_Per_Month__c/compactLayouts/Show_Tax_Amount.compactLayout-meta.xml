@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Tax_Amount</fullName>
+    <fields>Amount__c</fields>
+    <fields>Year__c</fields>
+    <label>Show Tax Amount</label>
+</CompactLayout>

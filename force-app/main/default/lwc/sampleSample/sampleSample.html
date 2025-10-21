@@ -1,0 +1,8 @@
+<template>
+    <lightning-card title ="Sample Memorize">
+      <template for:each={accountsReceived} for:item="individualAccount">
+        <div key={individualAccount.Id}>{individualAccount.Name}</div>
+
+      </template>
+    </lightning-card>
+</template>

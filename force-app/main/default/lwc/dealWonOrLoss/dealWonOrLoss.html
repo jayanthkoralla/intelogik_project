@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title = "Deal Won Or Loss Images">
+        <lightning-button label="Deal Won" onclick={dealWonHandler}>
+
+        </lightning-button>
+        <lightning-button label="Deal Loss" onclick={dealLossHandler}>
+
+        </lightning-button>
+        <lightning-button label="Reset" onclick={resetHandler}>
+
+        </lightning-button>
+        
+    </lightning-card>
+    <template if:true={isClicked}>
+      <template if:true={showDealWon}>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlVFejCKoMnIS-dYqB2lrtoOJwPC5F_M56eA&s" alt="Success Image">
+      </template>
+
+      <template if:false={showDealWon}>
+        <img src="https://media.istockphoto.com/id/1351667319/photo/a-man-shares-two-puzzles-with-the-word-trust-violation-of-agreements-and-promises-lose.jpg?s=612x612&w=0&k=20&c=Rgtb-aCg_ymIVaVKQxQAWz_VAwWJ_AElf9GBICOtFKE=" alt="Failure Image">
+    </template>
+  </template>
+</template>

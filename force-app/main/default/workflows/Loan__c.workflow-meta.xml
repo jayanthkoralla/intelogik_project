@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Approval_email_for_owner</fullName>
+        <description>Approval email for owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Record_approval_Email_for_owner_1730373991717</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_on_initial_submission</fullName>
+        <description>Email on initial submission</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Record_submission_Email_for_Owner_1730373926134</template>
+    </alerts>
+    <alerts>
+        <fullName>Manager_s_notification_email_on_record_submission</fullName>
+        <description>Manager&apos;s notification email on record submission</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Manager_s_email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Record_Submission_Email_1730119819838</template>
+    </alerts>
+    <alerts>
+        <fullName>Rejection_email_for_owner</fullName>
+        <description>Rejection email for owner</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Record_rejection_Email_for_Owner_1730374058904</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ApprovalProcessDone</fullName>
+        <field>Under_Approval__c</field>
+        <literalValue>0</literalValue>
+        <name>ApprovalProcessDone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>In_Approval_Process</fullName>
+        <field>Under_Approval__c</field>
+        <literalValue>1</literalValue>
+        <name>In Approval Process</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Update</fullName>
+        <field>Status__c</field>
+        <formula>&apos;Congrats!!! Approved&apos;</formula>
+        <name>Status Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_update_for_initial_Submission</fullName>
+        <field>Status__c</field>
+        <formula>&apos;Your loan application is under review!!!&apos;</formula>
+        <name>Status update for initial Submission</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_update_on_approval</fullName>
+        <field>Status__c</field>
+        <formula>&apos;Congrats!!! Your loan is approved...&apos;</formula>
+        <name>Status update on approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_update_on_rejection</fullName>
+        <field>Status__c</field>
+        <formula>&apos;Oops!!!Your loan is rejected...&apos;</formula>
+        <name>Status update on rejection</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_With_Manager_s_Email_Address</fullName>
+        <field>Manager_s_email__c</field>
+        <formula>Owner:User.Manager.Email</formula>
+        <name>Update With Manager&apos;s Email Address</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Rate Of Interest Calculator">
+
+      <lightning-input label = "Enter Amount : " type ="number" onchange={sendAmountHandler}></lightning-input>
+      <lightning-input label = "Enter No.of Years : " type ="number" onchange={sendYearsHandler}></lightning-input>
+      <lightning-input label = "Enter Rate of Interest : " type ="number" onchange={sendRoiHandler}></lightning-input>
+
+      <lightning-button label="Calculate Interest" onclick={getInterest}></lightning-button>
+
+      <lightning-formatted-text value={calculatedInterest}></lightning-formatted-text>
+
+      
+    </lightning-card>
+</template>

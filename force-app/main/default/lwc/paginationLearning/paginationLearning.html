@@ -1,0 +1,33 @@
+<template>
+    <lightning-card>
+        <lightning-button onclick={getDataHandler} label="Get Data From Backend">
+        </lightning-button>
+        <template if:true={isClicked}>
+            
+            <template for:each={accountDetails} for:item="individualAccount" key="indValue">
+                <div key={individualAccount.Id}> <!-- Use key here for each item -->
+                    {individualAccount.Name}
+                    <br>
+                </div>
+            </template>
+
+            <div style="height: 300px;">
+                <lightning-datatable
+                    key-field="Id"
+                    data={accountDetails}
+                    columns={columns}>
+                </lightning-datatable>
+            </div>
+
+
+            <template if:true={isPreviousNeeded}>
+                <lightning-button onclick={getPreviousDataHandler} label="Previous" >
+                </lightning-button>
+            </template>
+            <template if:true={isNextNeeded}>
+                <lightning-button onclick={getNextDataHandler} label="Next" > 
+                </lightning-button>           
+            </template>
+        </template>
+    </lightning-card>
+</template>

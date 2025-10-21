@@ -1,0 +1,7 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" >
+	<iframe width="400" height="215" 
+            src="https://www.youtube.com/embed/eMNT68adkd0?si=Wm86efCBziyUvdAI" 
+            autoplay="0" 
+            controls ="1">
+    </iframe>
+</aura:component>

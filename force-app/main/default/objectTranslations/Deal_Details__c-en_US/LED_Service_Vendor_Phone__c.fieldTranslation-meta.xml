@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- LED Service Vendor Phone --></label>
+    <name>LED_Service_Vendor_Phone__c</name>
+</CustomFieldTranslation>

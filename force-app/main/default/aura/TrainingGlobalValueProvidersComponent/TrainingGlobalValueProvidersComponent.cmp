@@ -1,0 +1,25 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+    
+    <aura:attribute name="buttonIdAttr" type ="String"  />
+    <aura:attribute name="buttonNameAttr" type ="String"  />
+    <aura:attribute name="isClicked" type = "boolean" default = "false"/>
+    <aura:attribute name="noOfTimesClicked" type ="Integer" default = "0"  />
+    
+    <lightning:button name="button1name" aura:id="button1Id" label = "Click to get Button 1 Id and Name" 
+                      onclick="{!c.test}" />
+    
+    <br/>
+    <lightning:button name="button2name" aura:id="button2Id" label = "Click to get Button 2 Id and Name" 
+                      onclick="{!c.test}" />
+    <br/>
+    <lightning:button name="reset" aura:id="reset" label = "Click To Reset" 
+                      onclick="{!c.reset}" />
+    <br/>
+    <aura:if isTrue="{!v.isClicked}">
+        <p>This is the button Id : "{!v.buttonIdAttr}"</p>
+    	<p>This is the button Name : "{!v.buttonNameAttr}"</p>
+        <p>click count = {!v.noOfTimesClicked}</p>
+    </aura:if>
+    
+    
+</aura:component>

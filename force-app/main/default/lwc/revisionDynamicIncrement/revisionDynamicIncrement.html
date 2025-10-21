@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Employee-Skill">
+        <lightning-combobox value={employeeSelected} options = {employeesList} onchange={employeeHandler}>
+
+        </lightning-combobox>
+
+        <template if:true={numberOfskills}>
+          <template for:each={skills} for:item="indSkill">
+            <lightning-input key={index} label={indSkill} type="text" onchange={skillSaveHandler} value={indSkillToStore} data-index={index}>
+
+            </lightning-input>
+          </template>      
+        </template>
+          
+        
+        
+        
+        <lightning-button label="Add Skill" onclick={addSkillHandler}></lightning-button>
+    </lightning-card>
+</template>

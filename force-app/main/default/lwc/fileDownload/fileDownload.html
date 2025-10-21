@@ -1,0 +1,36 @@
+<template>
+    <div style="display: flex; justify-content: center; align-items: center; background-color: #f4f4f4; ">
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); width: 400px; text-align: left; font-size: 18px; color: #555; padding-left: 30px;">
+            <p style="text-align: center; font-weight: bold; font-size: 20px; margin-bottom: 10px;">Jayanth Koralla</p>
+            
+            <p><strong>Email : </strong> 
+                <a href="mailto:korallajayanth@gmail.com" style="text-decoration: none; color: #007bff; font-weight: bold;">
+                    korallajayanth@gmail.com
+                </a>
+            </p>
+                        
+            <p><strong>Phone : </strong><span style="color: #007bff; font-weight: bold;">7036566128</span></p>
+
+            <p><strong>LinkedIn : </strong> 
+                <a href="https://www.linkedin.com/in/jayanth-koralla-14807b187" target="_blank" style="text-decoration: none; color: #007bff; font-weight: bold;">
+                    Jayanth Koralla
+                </a>
+            </p>
+            
+            <p><strong>Trailblazer Profile : </strong> 
+                <a href="https://www.salesforce.com/trailblazer/jkoralla" target="_blank" style="text-decoration: none; color: #007bff; font-weight: bold;">
+                    Jayanth Koralla
+                </a>
+            </p>
+
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+                <lightning-button 
+                    label="Download My Resume" 
+                    icon-name="utility:download" 
+                    variant="brand" 
+                    onclick={handleDownload}>
+                </lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

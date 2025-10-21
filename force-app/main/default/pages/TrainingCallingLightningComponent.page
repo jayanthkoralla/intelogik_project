@@ -1,0 +1,20 @@
+<apex:page >
+    <apex:includeLightning />
+    <script>
+        $Lightning.use("c:TrainingDisplayCustomersList", function() {
+            $Lightning.createComponent(
+                "c:TrainingDisplayCustomersListComponent", // Component name
+                {}, // Attributes (empty object if none)
+                "lightningContainer", // Div ID where the component will render
+                function(cmp) {
+                    if (cmp) {
+                        console.log("Component created successfully:", cmp);
+                    } else {
+                        console.error("Component creation failed.");
+                    }
+                }
+            ); // createComponent closed
+        }); // lightning use closed
+    </script>
+    <div id="lightningContainer"></div> <!-- Target div for the Lightning component -->
+</apex:page>
