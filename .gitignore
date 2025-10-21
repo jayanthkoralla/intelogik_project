@@ -43,3 +43,7 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# Ignore Twilio SMS service class
+force-app/main/default/classes/TwilioSMSService.cls
+
